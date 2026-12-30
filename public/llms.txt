@@ -9,9 +9,12 @@ the canonical source of truth for what ships.
 
 ## Products
 
-- [Pixel-Dispatch](https://valisportal.com/): a retro-styled VS Code extension
-  and visual workspace for managing AI coding agents — multiple AI entity
-  personas run real agentic Claude Code sessions concurrently.
+- [Pixel-Dispatch](https://valisportal.com/): a standalone retro console where
+  AI coding agents run real agentic sessions side by side — multiple entity
+  personas, visible reasoning, tool calls, and permission gates.
+- [Vox Domus](https://valisportal.com/): a wall-mounted kiosk that turns a
+  spare phone into a local smart-home voice assistant — tap to talk, voice
+  never leaves your LAN, bring-your-own models.
 - [Run Away!](https://valisportal.com/): a fitness-driven horror survival game
   for Apple Watch and iPhone where player speed is tied to wrist motion.
 
