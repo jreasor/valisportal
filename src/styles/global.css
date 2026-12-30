@@ -93,6 +93,12 @@ main {
   padding: 5.5rem 0 3rem;
 }
 
+.hero-heading {
+  /* the h1 wraps the wordmark image; strip the browser's default block margin
+     so the visible rhythm of the hero is unchanged */
+  margin: 0;
+}
+
 .hero .wordmark-hero {
   width: min(100%, 30rem);
   height: auto;

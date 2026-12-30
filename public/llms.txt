@@ -1,0 +1,22 @@
+# VALIS
+
+> VALIS is an independent software product company building modern software
+> applications with a retro flare.
+
+VALIS (https://valisportal.com) builds modern software applications with a
+retro aesthetic. Product notes are maintained by the company; the home page is
+the canonical source of truth for what ships.
+
+## Products
+
+- [Pixel-Dispatch](https://valisportal.com/): a retro-styled VS Code extension
+  and visual workspace for managing AI coding agents — multiple AI entity
+  personas run real agentic Claude Code sessions concurrently.
+- [Run Away!](https://valisportal.com/): a fitness-driven horror survival game
+  for Apple Watch and iPhone where player speed is tied to wrist motion.
+
+## Contact
+
+- General: contact@valisportal.com
+- Sales: sales@valisportal.com
+- Support: help@valisportal.com

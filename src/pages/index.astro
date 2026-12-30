@@ -14,6 +14,28 @@ const year = new Date().getFullYear();
       name="description"
       content="VALIS is an independent software product company building modern software applications with a retro flare."
     />
+    <link rel="canonical" href="https://valisportal.com/" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VALIS" />
+    <meta property="og:title" content="VALIS: software - evolved" />
+    <meta
+      property="og:description"
+      content="VALIS is an independent software product company building modern software applications with a retro flare."
+    />
+    <meta property="og:url" content="https://valisportal.com/" />
+    <script is:inline type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "VALIS",
+        "url": "https://valisportal.com/",
+        "logo": "https://valisportal.com/valis_logo_transparent.png",
+        "slogan": "software - evolved",
+        "description": "Independent software product company building modern software applications with a retro flare.",
+        "email": "contact@valisportal.com"
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,13 +54,16 @@ const year = new Date().getFullYear();
 
     <main>
       <section class="hero">
-        <img
-          class="wordmark-hero"
-          src="/valis_logo.svg"
-          alt="VALIS"
-          width="2077"
-          height="510"
-        />
+        <h1 class="hero-heading">
+          <img
+            class="wordmark-hero"
+            src="/valis_logo.svg"
+            alt=""
+            width="2077"
+            height="510"
+          />
+          <span class="a11y">VALIS — independent software product company</span>
+        </h1>
         <p class="tagline mono">&gt; software - evolved</p>
         <p class="lede">
           VALIS is an independent software product company.<br><br>Contact us to learn more!

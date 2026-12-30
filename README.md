@@ -7,8 +7,11 @@ Source for [valisportal.com](https://valisportal.com) — static site built with
 - `src/pages/index.astro` — the single home page
 - `src/styles/global.css` — styles (plain CSS, no framework)
 - `public/valis_logo.svg` — vector wordmark traced from `valis_logo_transparent.png` (pixel-exact vs the PNG at 1:1); the asset the site serves
-- `public/valis_logo_transparent.png` — the transparent raster wordmark (trace source for the SVG)
+- `public/valis_logo_transparent.png` — the transparent raster wordmark (trace source for the SVG, and the URL in the Organization JSON-LD)
 - `public/favicon.svg` — favicon (striped V from the wordmark geometry)
+- `public/sitemap.xml` — single-URL sitemap (keep `lastmod` in sync with meaningful changes)
+- `public/robots.txt` — crawl policy + `Sitemap:` line (Cloudflare may prepend its content-signals boilerplate — verify after deploys)
+- `public/llms.txt` — agent-readable site summary (llms.txt convention)
 
 ## Commands
 
