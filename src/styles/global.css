@@ -73,6 +73,11 @@ main {
   display: block;
 }
 
+.site-header nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
 .site-header nav a {
   color: var(--muted);
   text-decoration: none;
@@ -168,6 +173,18 @@ main {
   font-weight: 500;
 }
 
+.products a.label {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(25, 200, 242, 0.45);
+  text-underline-offset: 0.35em;
+  transition: color 0.15s ease;
+}
+
+.products a.label:hover {
+  color: var(--accent-lav);
+}
+
 .product-desc {
   margin: 0;
   opacity: 0.85;
@@ -248,6 +265,33 @@ main {
 
 .site-footer a:hover {
   color: var(--text);
+}
+
+/* ---------- products page ---------- */
+
+.pageheading {
+  padding: 4.5rem 0 2.25rem;
+}
+
+.pageheading h1 {
+  font-weight: 500;
+  margin: 0 0 0.5rem;
+}
+
+.product {
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.product .label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 500;
+}
+
+.product .status {
+  font-size: 0.8125rem;
+  color: var(--accent-cyan);
+  margin: 0.5rem 0 1rem;
 }
 
 /* ---------- responsive ---------- */

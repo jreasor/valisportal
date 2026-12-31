@@ -4,18 +4,19 @@
 > applications with a retro flare.
 
 VALIS (https://valisportal.com) builds modern software applications with a
-retro aesthetic. Product notes are maintained by the company; the home page is
-the canonical source of truth for what ships.
+retro aesthetic. Product notes are maintained by the company; the products
+page (https://valisportal.com/products/) is the canonical source of truth for
+product status.
 
 ## Products
 
-- [Pixel-Dispatch](https://valisportal.com/): a standalone retro console where
+- [Pixel-Dispatch](https://valisportal.com/products/#pixel-dispatch): a standalone retro console where
   AI coding agents run real agentic sessions side by side — multiple entity
   personas, visible reasoning, tool calls, and permission gates.
-- [Vox Domus](https://valisportal.com/): a wall-mounted kiosk that turns a
+- [Vox Domus](https://valisportal.com/products/#vox-domus): a wall-mounted kiosk that turns a
   spare phone into a local smart-home voice assistant — tap to talk, voice
   never leaves your LAN, bring-your-own models.
-- [Run Away!](https://valisportal.com/): a fitness-driven horror survival game
+- [Run Away!](https://valisportal.com/products/#run-away): a fitness-driven horror survival game
   for Apple Watch and iPhone where player speed is tied to wrist motion.
 
 ## Contact
