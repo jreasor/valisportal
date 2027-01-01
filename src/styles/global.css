@@ -294,6 +294,22 @@ main {
   margin: 0.5rem 0 1rem;
 }
 
+.product-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.product-head .product-icon {
+  width: 88px;
+  height: 88px;
+  flex: none;
+}
+
+.product-head .status {
+  margin-bottom: 0;
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 420px) {
@@ -308,5 +324,10 @@ main {
   .contact li {
     flex-direction: column;
     gap: 0.25rem;
+  }
+
+  .product-head .product-icon {
+    width: 64px;
+    height: 64px;
   }
 }
