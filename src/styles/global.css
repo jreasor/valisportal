@@ -168,6 +168,22 @@ main {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+.products li.chip-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  row-gap: 0.35rem;
+}
+
+.products .chip {
+  width: 56px;
+  height: 56px;
+  border-radius: 22%;
+  margin-top: 0.1rem;
+  flex: none;
+}
+
 .products .label {
   font-family: "IBM Plex Mono", monospace;
   font-weight: 500;
