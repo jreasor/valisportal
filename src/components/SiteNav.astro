@@ -1,0 +1,56 @@
+---
+interface Props {
+  hideHome?: boolean;
+  hideProducts?: boolean;
+}
+
+const { hideHome = false, hideProducts = false } = Astro.props;
+---
+
+<nav>
+  {!hideHome && <a href="/">Home</a>}
+  {!hideProducts && <a href="/products/">Products</a>}
+  <a href="/contact/">Contact</a>
+  <button class="theme-toggle" type="button" aria-label="Switch color theme">
+    <svg
+      class="icon-sun"
+      viewBox="0 0 24 24"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4.5"></circle>
+      <path
+        d="M12 2v2.5M12 19.5V22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2 12h2.5M19.5 12H22M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
+      ></path>
+    </svg>
+    <svg
+      class="icon-moon"
+      viewBox="0 0 24 24"
+      width="15"
+      height="15"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</nav>
+
+<script>
+  document.querySelectorAll(".theme-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next =
+        document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {}
+    });
+  });
+</script>

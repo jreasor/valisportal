@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import ThemeInit from "../components/theme-init.astro";
+import SiteNav from "../components/SiteNav.astro";
 
 const year = new Date().getFullYear();
 ---
@@ -32,18 +34,7 @@ const year = new Date().getFullYear();
       property="og:image:alt"
       content="VALIS wordmark over a dark retro terminal backdrop, tagline: the future at your command. VALIS builds an AI-agent console, a local smart-home voice kiosk, and a fitness horror game."
     />
-    <script is:inline type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "VALIS",
-        "url": "https://valisportal.com/",
-        "logo": "https://valisportal.com/valis_logo_transparent.png",
-        "slogan": "the future at your command",
-        "description": "Independent software product company building modern software applications with a retro flare.",
-        "email": "contact@valisportal.com"
-      }
-    </script>
+    <ThemeInit />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,92 +46,60 @@ const year = new Date().getFullYear();
   <body>
     <header class="site-header">
       <img class="wordmark" src="/valis_logo.svg" alt="VALIS" />
-      <nav>
-        <a href="#contact">Contact</a>
-      </nav>
+      <p class="tagline mono">&gt; the future at your command</p>
+      <SiteNav hideHome />
     </header>
 
     <main>
       <section class="hero">
         <h1 class="hero-heading">
-          <img
-            class="wordmark-hero"
-            src="/valis_logo.svg"
-            alt=""
-            width="2077"
-            height="510"
-          />
           <span class="a11y">VALIS — independent software product company</span>
         </h1>
-        <p class="tagline mono">&gt; the future at your command</p>
-        <p class="lede">
-          Modern tools with a retro flare, from an independent company. Three
-          products in development — see them below.
-        </p>
+
+        <section id="products" class="products">
+          <a class="mono products-link" href="/products/">&gt; see our products</a>
+        </section>
+
+        <div class="carousel" aria-label="VALIS products in development">
+          <div
+            class="slide"
+            tabindex="0"
+            data-tip="AI coding agents run real sessions side by side, in full view"
+          >
+            <img
+              src="/products/carousel-pixel-dispatch.png"
+              alt="Pixel Dispatch"
+              width="1024"
+              height="1024"
+            />
+          </div>
+          <div
+            class="slide"
+            tabindex="0"
+            data-tip="A fitness horror survival game — speed comes from wrist motion"
+          >
+            <img
+              src="/products/carousel-run-away-tile.png"
+              alt="Run Away!"
+              width="1024"
+              height="1024"
+            />
+          </div>
+          <div
+            class="slide"
+            tabindex="0"
+            data-tip="A wall-mounted voice kiosk that keeps your smart home local"
+          >
+            <img
+              src="/products/carousel-vox-domus.png"
+              alt="Vox Domus"
+              width="1024"
+              height="1024"
+            />
+          </div>
+        </div>
+
         <a class="cta mono" href="mailto:contact@valisportal.com">&gt; email us</a>
-      </section>
-
-      <section id="products" class="products" aria-labelledby="products-heading">
-        <h2 id="products-heading" class="mono">&gt; products - in development</h2>
-        <ul>
-          <li class="chip-row">
-            <img
-              class="chip"
-              src="/products/pixel-dispatch.png"
-              alt=""
-              width="56"
-              height="56"
-              loading="lazy"
-            />
-            <div>
-              <a class="label" href="/products/#pixel-dispatch">Pixel-Dispatch</a>
-              <p class="product-desc">
-                A standalone retro console where AI coding agents run real sessions side by side — reasoning, tool calls, and permission gates in full view.
-              </p>
-            </div>
-          </li>
-          <li class="chip-row">
-            <img
-              class="chip"
-              src="/products/run-away.png"
-              alt=""
-              width="56"
-              height="56"
-              loading="lazy"
-            />
-            <div>
-              <a class="label" href="/products/#run-away">Run Away!</a>
-              <p class="product-desc">
-                A fitness-driven horror survival game for Apple Watch and iPhone where player speed is tied to wrist motion.
-              </p>
-            </div>
-          </li>
-          <li class="chip-row">
-            <img
-              class="chip"
-              src="/products/vox-domus.png"
-              alt=""
-              width="56"
-              height="56"
-              loading="lazy"
-            />
-            <div>
-              <a class="label" href="/products/#vox-domus">Vox Domus</a>
-              <p class="product-desc">
-                A wall-mounted kiosk that turns a spare phone into a local smart-home voice assistant — tap to talk, everything stays on your network.
-              </p>
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <section id="contact" class="contact">
-        <h2>&gt; contact</h2>
-        <ul>
-          <li><span class="label">Sales</span><a href="mailto:sales@valisportal.com">sales@valisportal.com</a></li>
-          <li><span class="label">Support</span><a href="mailto:help@valisportal.com">help@valisportal.com</a></li>
-          <li><span class="label">General</span><a href="mailto:contact@valisportal.com">contact@valisportal.com</a></li>
-        </ul>
       </section>
     </main>
 

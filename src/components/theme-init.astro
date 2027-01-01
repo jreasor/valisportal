@@ -1,0 +1,18 @@
+<script is:inline>
+  (() => {
+    let t;
+    try {
+      t = localStorage.getItem("theme");
+    } catch {}
+    if (t !== "light" && t !== "dark") {
+      try {
+        t = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      } catch {
+        t = "light";
+      }
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>

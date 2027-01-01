@@ -21,6 +21,8 @@ product status.
 
 ## Contact
 
+Contact page: https://valisportal.com/contact/
+
 - General: contact@valisportal.com
 - Sales: sales@valisportal.com
 - Support: help@valisportal.com

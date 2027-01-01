@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import ThemeInit from "../components/theme-init.astro";
+import SiteNav from "../components/SiteNav.astro";
 
 const year = new Date().getFullYear();
 ---
@@ -32,6 +34,7 @@ const year = new Date().getFullYear();
       property="og:image:alt"
       content="VALIS wordmark over a dark retro terminal backdrop, tagline: the future at your command."
     />
+    <ThemeInit />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,19 +46,13 @@ const year = new Date().getFullYear();
   <body>
     <header class="site-header">
       <img class="wordmark" src="/valis_logo.svg" alt="VALIS" />
-      <nav>
-        <a href="/">Home</a>
-        <a href="/#contact">Contact</a>
-      </nav>
+      <p class="tagline mono">&gt; the future at your command</p>
+      <SiteNav hideProducts />
     </header>
 
     <main>
       <section class="pageheading">
         <h1 class="mono">&gt; products - in development</h1>
-        <p class="lede">
-          Three products in development at VALIS. What each one is, and how to
-          reach us.
-        </p>
       </section>
 
       <section id="pixel-dispatch" class="product">
@@ -83,7 +80,7 @@ const year = new Date().getFullYear();
         <div class="product-head">
           <img
             class="product-icon"
-            src="/products/run-away.png"
+            src="/products/run-away-tile.png"
             alt="Run Away! logo: bright yellow paint-splatter lettering on a black tile"
             width="88"
             height="88"
@@ -118,15 +115,6 @@ const year = new Date().getFullYear();
           smart-home voice assistant — tap to talk, everything stays on your
           network. The voice never leaves it, and models are bring-your-own.
         </p>
-      </section>
-
-      <section id="contact" class="contact">
-        <h2>&gt; contact</h2>
-        <ul>
-          <li><span class="label">Sales</span><a href="mailto:sales@valisportal.com">sales@valisportal.com</a></li>
-          <li><span class="label">Support</span><a href="mailto:help@valisportal.com">help@valisportal.com</a></li>
-          <li><span class="label">General</span><a href="mailto:contact@valisportal.com">contact@valisportal.com</a></li>
-        </ul>
       </section>
     </main>
 

@@ -1,10 +1,37 @@
 :root {
+  --bg: #f6f6f8;
+  --text: #16171d;
+  --muted: #54555f;
+  --accent-lav: #6f4fa9;
+  --accent-cyan: #076e96;
+  --line: #d9dbe3;
+  --underline: rgba(7, 110, 150, 0.45);
+  --scan: rgba(10, 11, 16, 0.025);
+}
+
+html[data-theme="dark"] {
   --bg: #0a0b10;
   --text: #e9e9f0;
   --muted: #9a9aaf;
   --accent-lav: #cfc4e8;
   --accent-cyan: #19c8f2;
   --line: #23242e;
+  --underline: rgba(25, 200, 242, 0.45);
+  --scan: rgba(255, 255, 255, 0.018);
+}
+
+/* No-JS visitors: follow the system, light when it cannot be detected. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --bg: #0a0b10;
+    --text: #e9e9f0;
+    --muted: #9a9aaf;
+    --accent-lav: #cfc4e8;
+    --accent-cyan: #19c8f2;
+    --line: #23242e;
+    --underline: rgba(25, 200, 242, 0.45);
+    --scan: rgba(255, 255, 255, 0.018);
+  }
 }
 
 * {
@@ -27,6 +54,7 @@ body {
   display: flex;
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .mono {
@@ -41,8 +69,8 @@ body::after {
   pointer-events: none;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.018) 0px,
-    rgba(255, 255, 255, 0.018) 1px,
+    var(--scan) 0px,
+    var(--scan) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -71,6 +99,22 @@ main {
   width: 9.5rem;
   height: auto;
   display: block;
+  box-sizing: content-box;
+  /* light-mode chip: the scanline wordmark was built for dark ground;
+     the brightest teal band drops to ~2.4:1 on the light paper */
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.65rem;
+  background: #0a0b10;
+}
+
+html[data-theme="dark"] .site-header .wordmark {
+  background: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .site-header .wordmark {
+    background: transparent;
+  }
 }
 
 .site-header nav {
@@ -91,51 +135,79 @@ main {
   color: var(--text);
 }
 
+/* ---------- theme toggle ---------- */
+
+.theme-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .theme-toggle .icon-moon {
+    display: block;
+  }
+
+  html:not([data-theme]) .theme-toggle .icon-sun {
+    display: none;
+  }
+}
+
 /* ---------- hero ---------- */
 
 .hero {
-  /* bottom value = the single gap between the lede and the contact divider */
-  padding: 5.5rem 0 3rem;
+  padding: 4rem 0 1.25rem;
 }
 
 .hero-heading {
-  /* the h1 wraps the wordmark image; strip the browser's default block margin
-     so the visible rhythm of the hero is unchanged */
+  /* visually hidden h1 — the visible wordmark lives in the header bar */
   margin: 0;
-}
-
-.hero .wordmark-hero {
-  width: min(100%, 30rem);
-  height: auto;
-  margin: 0 0 2.25rem;
 }
 
 .tagline {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
+  white-space: nowrap;
   color: var(--accent-cyan);
-  margin: 0 0 1.25rem;
-}
-
-.lede {
-  color: var(--muted);
-  margin: 0;
-  max-width: 36rem;
+  /* left-justified against the logo; auto-margin pushes the nav to the edge */
+  margin: 0 auto 0 2.25rem;
 }
 
 .cta {
   display: inline-block;
-  margin: 2rem 0 0;
+  margin: 1.5rem 0 0;
   padding: 0.6rem 1.1rem;
-  border: 1px solid var(--line);
-  color: var(--text);
+  border: 1px solid var(--accent-cyan);
+  background: var(--accent-cyan);
+  color: var(--bg);
   text-decoration: none;
   font-size: 0.9375rem;
   font-weight: 500;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .cta:hover {
-  color: var(--accent-lav);
+  background: var(--accent-lav);
   border-color: var(--accent-lav);
 }
 
@@ -148,57 +220,120 @@ main {
   white-space: nowrap;
 }
 
-/* ---------- products ---------- */
+/* ---------- home: products link + carousel ---------- */
 
 .products {
-  margin-top: 3rem;
+  margin-top: 0;
 }
 
-.products ul {
-  list-style: none;
-  padding: 0;
-  margin: 1rem 0 0;
-}
-
-.products li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.products li.chip-row {
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: 1.1rem;
-  align-items: start;
-  row-gap: 0.35rem;
-}
-
-.products .chip {
-  width: 56px;
-  height: 56px;
-  border-radius: 22%;
-  margin-top: 0.1rem;
-  flex: none;
-}
-
-.products .label {
-  font-family: "IBM Plex Mono", monospace;
-  font-weight: 500;
-}
-
-.products a.label {
+.products-link {
   color: var(--text);
+  font-size: 1.25rem;
   text-decoration: underline;
-  text-decoration-color: rgba(25, 200, 242, 0.45);
+  text-decoration-color: var(--underline);
   text-underline-offset: 0.35em;
   transition: color 0.15s ease;
 }
 
-.products a.label:hover {
+.products-link:hover {
   color: var(--accent-lav);
+}
+
+.carousel {
+  position: relative;
+  width: min(100%, 36rem);
+  aspect-ratio: 1;
+  margin: 2.5rem auto 0;
+}
+
+.carousel .slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  /* visibility rides the keyframes so hidden slides stop eating hovers
+     and tab focus — the visible slide is the only hit-testable one */
+  visibility: hidden;
+  animation: carousel-fade 21s infinite;
+}
+
+.carousel .slide:nth-child(1) {
+  animation-delay: -1s;
+}
+
+.carousel .slide:nth-child(2) {
+  animation-delay: -14.7s;
+}
+
+.carousel .slide:nth-child(3) {
+  animation-delay: -7.67s;
+}
+
+.carousel:hover .slide {
+  animation-play-state: paused;
+}
+
+.carousel img {
+  width: min(100%, 30rem);
+  height: auto;
+}
+
+.carousel .slide::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: 0.5rem;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(100%, 17rem);
+  box-sizing: border-box;
+  padding: 0.4rem 0.65rem;
+  background: var(--text);
+  color: var(--bg);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.carousel .slide:hover::after,
+.carousel .slide:focus-visible::after {
+  opacity: 1;
+}
+
+@keyframes carousel-fade {
+  0%,
+  30% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  36%,
+  97% {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel .slide {
+    animation: none;
+  }
+
+  .carousel .slide:first-child {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 .product-desc {
@@ -212,15 +347,6 @@ main {
 .contact {
   padding: 2.5rem 0 4rem;
   border-top: 1px solid var(--line);
-}
-
-.contact h2 {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-weight: 500;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin: 2.5rem 0 1.25rem;
 }
 
 .contact ul {
@@ -329,13 +455,15 @@ main {
 
 /* ---------- responsive ---------- */
 
+@media (max-width: 760px) {
+  .site-header .tagline {
+    display: none;
+  }
+}
+
 @media (max-width: 420px) {
   .hero {
-    padding: 3.5rem 0 2rem;
-  }
-
-  .hero .wordmark-hero {
-    width: 100%;
+    padding: 3.5rem 0 1.25rem;
   }
 
   .contact li {
